@@ -90,6 +90,14 @@ export const socialResources: SocialItem[] = [
     imageUrl: 'https://abs.twimg.com/icons/apple-touch-icon-192x192.png'
   },
   {
+    label: 'ChatGPT',
+    link: 'chatgpt.com/u/yokesh.in',
+    description: 'Public ChatGPT profile for sharing conversations and AI-assisted work.',
+    category: 'Social Media',
+    tags: ['AI', 'ChatGPT', 'Profile', 'Content'],
+    imageUrl: 'https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-48x48.7d42b2e65f.png'
+  },
+  {
     label: 'Buy Me a Coffee',
     link: 'buymeacoffee.com/yokesh.ks',
     description: 'Platform for supporters to contribute and show appreciation for content and projects.',
