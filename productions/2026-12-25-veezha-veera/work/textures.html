@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}svg{display:block}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const kind = location.hash.slice(1)
+const s = document.getElementById('s')
+const noise = (id, freq, octaves, seed, rgb, a, b) =>
+  `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="${octaves}" seed="${seed}"/>
+   <feColorMatrix type="matrix" values="0 0 0 0 ${rgb[0]}  0 0 0 0 ${rgb[1]}  0 0 0 0 ${rgb[2]}  ${a} 0 0 0 ${b}"/></filter>`
+const full = (id, opacity = 1) => `<rect width="100%" height="100%" filter="url(#${id})" opacity="${opacity}"/>`
+let seed = 42
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+
+if (kind === 'bg') {
+  s.setAttribute('width', innerWidth)
+  s.setAttribute('height', innerHeight)
+  s.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`)
+  s.innerHTML = `<defs>
+    <radialGradient id="g" cx="0.45" cy="0.1" r="0.95">
+      <stop offset="0" stop-color="#f6eeee"/><stop offset="0.38" stop-color="#cdb4b8"/>
+      <stop offset="0.7" stop-color="#8d666d"/><stop offset="1" stop-color="#3a262a"/></radialGradient>
+    <linearGradient id="low" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#5a1018" stop-opacity="0"/><stop offset="1" stop-color="#1c0509" stop-opacity="0.6"/></linearGradient>
+    ${noise('blot', 0.006, 5, 11, [0.25, 0.1, 0.12], 3.2, -1.45)}
+    ${noise('red', 0.009, 5, 5, [0.55, 0.02, 0.06], 6, -3.2)}
+    ${noise('grain', 0.55, 3, 2, [0.1, 0.05, 0.06], 4, -2)}
+    </defs>
+    <rect width="100%" height="100%" fill="url(#g)"/>${full('blot', 0.42)}
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.4" stop-color="#000"/><stop offset="0.75" stop-color="#fff"/></linearGradient><mask id="fm"><rect width="100%" height="100%" fill="url(#fade)"/></mask><g style="mix-blend-mode:multiply" mask="url(#fm)">${full('red', 0.75)}</g>
+    <rect width="100%" height="100%" fill="url(#low)"/>${full('grain', 0.45)}`
+}
+if (kind === 'rain') {
+  let lines = ''
+  for (let i = 0; i < 520; i++) {
+    const x = rand() * 2000 - 40, y = rand() * 1080, len = 14 + rand() * 46
+    lines += `<line x1="${x}" y1="${y}" x2="${x - len * 0.09}" y2="${y + len}" stroke="#fff" stroke-width="${0.8 + rand() * 1.8}" stroke-linecap="round" opacity="${0.15 + rand() * 0.5}"/>`
+  }
+  s.innerHTML = lines
+}
+if (kind === 'distress') {
+  let holes = ''
+  for (let i = 0; i < 2600; i++) {
+    const r = rand() < 0.97 ? 1 + rand() * 3.6 : 5 + rand() * 7
+    holes += `<ellipse cx="${rand() * 1920}" cy="${rand() * 1080}" rx="${r}" ry="${r * (0.5 + rand())}" transform-origin="center" fill="#000"/>`
+  }
+  s.innerHTML = `<mask id="m"><rect width="1920" height="1080" fill="#fff"/>${holes}</mask><rect width="1920" height="1080" fill="#fff" mask="url(#m)"/>`
+}
+</script>
