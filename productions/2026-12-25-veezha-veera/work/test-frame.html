@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; }
+  #stage { width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 42% 25%, #efe3e4 0%, #c9aaae 42%, #6b4a50 78%, #221619 100%); }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #words { filter: url(#distress); }
+  #words text { font-family: Impact; fill: #b30f17; }
+  #me { position: absolute; height: 1180px; right: 250px; bottom: -40px; -webkit-mask-image: radial-gradient(ellipse 50% 74% at 50% 42%, #000 82%, transparent 100%);
+    filter: grayscale(1) contrast(1.38) brightness(0.9) drop-shadow(-7px 0 0 rgba(150, 10, 20, 0.75)); }
+  #tint { background: linear-gradient(to top, rgba(110, 0, 10, 0.75), rgba(150, 20, 30, 0.18) 45%, transparent 70%);
+    mix-blend-mode: multiply; }
+  #vignette { box-shadow: inset 0 0 260px 40px rgba(10, 0, 3, 0.85); }
+</style>
+<div id="stage">
+  <svg width="0" height="0">
+    <filter id="distress" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="4" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -14 0 0 0 9.5" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </svg>
+  <svg id="words" class="layer" viewBox="0 0 1920 1080">
+    <text x="60" y="640" font-size="600" textLength="1800" lengthAdjust="spacingAndGlyphs">VEEZHAA</text>
+  </svg>
+  <img id="me" src="../assets/me/portrait-01-cutout.png" alt="">
+  <div id="tint" class="layer"></div>
+  <svg class="layer" viewBox="0 0 1920 1080">
+    <text x="180" y="950" font-family="Impact" font-size="150" letter-spacing="70" fill="#f4eded">VEERA</text>
+  </svg>
+  <svg class="layer" viewBox="0 0 1920 1080">
+    <filter id="rain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.32 0.012" numOctaves="2" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -5.6"/>
+    </filter>
+    <rect width="1920" height="1080" filter="url(#rain)" opacity="0.4" transform="rotate(4 960 540) scale(1.1)"/>
+  </svg>
+  <img class="layer" src="../assets/template/Print-scratches-and-ink-loss.png" style="mix-blend-mode: multiply; opacity: 0.5" alt="">
+  <div id="vignette" class="layer"></div>
+</div>

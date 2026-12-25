@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: 'Stencil'; src: url('assets/fonts/BigShouldersStencil.ttf'); font-weight: 100 900; }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .shot, .full, .word { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  img.full { object-fit: cover; }
+  .gunmen { position: absolute; left: -460px; top: 0; width: 1920px; height: 1080px; transform: scale(0.9); transform-origin: 52% 100%; }
+  .gunmen img { position: absolute; top: 0; width: 1920px; height: 1080px; }
+  .word { overflow: visible; -webkit-mask-image: url('assets/distress.png'); }
+  .word text { font-family: 'Stencil'; font-weight: 900; font-variation-settings: 'opsz' 72; }
+  .me, .pose, .standing, .photo { position: absolute; max-width: none; }
+  .photo { filter: grayscale(1) contrast(1.3) brightness(0.82) drop-shadow(-7px 0 0 rgba(150, 10, 20, 0.8)); }
+  .standing { transform: rotate(-6deg); transform-origin: 50% 70%;
+    filter: grayscale(1) contrast(1.35) brightness(0.78) drop-shadow(-6px 0 0 rgba(150, 10, 20, 0.8)); }
+  .standing.shadow { opacity: 0.55; filter: grayscale(1) brightness(0.2) blur(3px); }
+  .me { filter: grayscale(1) contrast(1.4) brightness(0.82) drop-shadow(-7px 0 0 rgba(150, 10, 20, 0.8));
+    -webkit-mask-image: radial-gradient(ellipse 50% 74% at 50% 42%, #000 84%, transparent 100%); }
+  .ghost { opacity: 0.8; filter: grayscale(1) contrast(1.2) blur(3px); }
+  .pose { filter: drop-shadow(-6px 0 0 rgba(150, 10, 20, 0.8)); }
+  .shadow { opacity: 0.42; filter: brightness(0.25) blur(3px); }
+  .eyes { position: absolute; right: 30px; top: 300px; width: 330px; height: 170px; overflow: hidden; background: #6b4a50; }
+  .eyes img { position: absolute; left: -218px; top: -407px; height: 1100px; max-width: none; filter: grayscale(1) contrast(1.4) brightness(0.85); }
+  .eyes.stare img { left: -313px; top: -312px; }
+  .photo.silhouette { filter: brightness(0.16) blur(2px); opacity: 0.82; }
+  .photo.faded { filter: grayscale(1) contrast(1.2) blur(2px); opacity: 0.34; }
+  .flash { background: #f2dfe1; opacity: 0; }
+  .lens { position: absolute; top: -200px; width: 540px; height: 1500px; border-radius: 50%; background: #0c0507; filter: blur(70px); }
+  .lens.left { left: -200px; }
+  .lens.right { left: 760px; }
+  #rain-wrap, #grade { position: absolute; inset: 0; pointer-events: none; }
+  #rain { position: absolute; left: 0; top: 0; width: 1920px; height: 3240px; opacity: 0.55;
+    background: url('assets/rain.png') repeat-y; }
+  #grade { box-shadow: inset 0 0 220px 30px rgba(12, 0, 4, 0.8);
+    background: linear-gradient(to top, rgba(40, 0, 6, 0.22), transparent 36%); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14.75" data-fps="24" data-width="1080" data-height="1920">
+
+  <div id="veezhaa" class="clip shot" data-start="0" data-duration="2.5" data-track-index="0" data-layout-allow-overflow>
+    <div id="veezhaa-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      <svg id="veezhaa-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="60" y="920" font-size="775" fill="#b80512" textLength="960" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="veezhaa-w0-0">V</tspan><tspan id="veezhaa-w0-1">E</tspan><tspan id="veezhaa-w0-2">E</tspan><tspan id="veezhaa-w0-3">Z</tspan><tspan id="veezhaa-w0-4">H</tspan><tspan id="veezhaa-w0-5">A</tspan><tspan id="veezhaa-w0-6">A</tspan></text></svg>
+      <img class="photo " src="assets/me/stand-crop.png" style="left:306.24720357941834px;top:520px;height:1300px" alt="">
+      <svg id="veezhaa-w1" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="190" y="1570" font-size="162.03703703703704" fill="#b80512" textLength="700" lengthAdjust="spacing" letter-spacing="48.61111111111111"><tspan id="veezhaa-w1-0">V</tspan><tspan id="veezhaa-w1-1">E</tspan><tspan id="veezhaa-w1-2">E</tspan><tspan id="veezhaa-w1-3">R</tspan><tspan id="veezhaa-w1-4">A</tspan><tspan id="veezhaa-w1-5">A</tspan></text></svg>
+      
+    </div>
+    
+    <div id="veezhaa-flash" class="full flash"></div>
+  </div>
+  <div id="vaa" class="clip shot" data-start="2.5" data-duration="1.25" data-track-index="0" data-layout-allow-overflow>
+    <div id="vaa-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      <svg id="vaa-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="220" y="990" font-size="875" fill="#b80512" textLength="640" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="vaa-w0-0">V</tspan><tspan id="vaa-w0-1">A</tspan><tspan id="vaa-w0-2">A</tspan></text></svg>
+      <img class="photo " src="assets/me/walk-crop.png" style="left:330.530303030303px;top:640px;height:1250px" alt="">
+      <svg id="vaa-w1" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="210" y="1560" font-size="152.77777777777777" fill="#b80512" textLength="660" lengthAdjust="spacing" letter-spacing="45.83333333333333"><tspan id="vaa-w1-0">V</tspan><tspan id="vaa-w1-1">E</tspan><tspan id="vaa-w1-2">E</tspan><tspan id="vaa-w1-3">R</tspan><tspan id="vaa-w1-4">A</tspan><tspan id="vaa-w1-5">A</tspan></text></svg>
+      
+    </div>
+    
+    <div id="vaa-flash" class="full flash"></div>
+  </div>
+  <div id="theeyai" class="clip shot" data-start="3.75" data-duration="1.5" data-track-index="0" data-layout-allow-overflow>
+    <div id="theeyai-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo faded" src="assets/me/main-crop.png" style="left:-245.45538178472862px;top:160px;height:1300px" alt="">
+      <img class="photo " src="assets/me/side-crop.png" style="left:381.2574139976275px;top:330px;height:1600px" alt="">
+      <svg id="theeyai-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="90" y="1560" font-size="450" fill="#b80512" textLength="900" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="theeyai-w0-0">T</tspan><tspan id="theeyai-w0-1">H</tspan><tspan id="theeyai-w0-2">E</tspan><tspan id="theeyai-w0-3">E</tspan><tspan id="theeyai-w0-4">Y</tspan><tspan id="theeyai-w0-5">A</tspan><tspan id="theeyai-w0-6">I</tspan></text></svg>
+      
+    </div>
+    
+    <div id="theeyai-flash" class="full flash"></div>
+  </div>
+  <div id="eriyum" class="clip shot" data-start="5.25" data-duration="0.75" data-track-index="0" data-layout-allow-overflow>
+    <div id="eriyum-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo " src="assets/me/across-crop.png" style="left:14.222086638194014px;top:420px;height:1500px" alt="">
+      <svg id="eriyum-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="70" y="1580" font-size="525" fill="#b80512" textLength="940" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="eriyum-w0-0">E</tspan><tspan id="eriyum-w0-1">R</tspan><tspan id="eriyum-w0-2">I</tspan><tspan id="eriyum-w0-3">Y</tspan><tspan id="eriyum-w0-4">U</tspan><tspan id="eriyum-w0-5">M</tspan></text></svg>
+      
+    </div>
+    
+    <div id="eriyum-flash" class="full flash"></div>
+  </div>
+  <div id="omkara" class="clip shot" data-start="6" data-duration="1" data-track-index="0" data-layout-allow-overflow>
+    <div id="omkara-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo faded" src="assets/me/main-crop.png" style="left:-245.45538178472862px;top:160px;height:1300px" alt="">
+      <img class="photo " src="assets/me/behind-crop.png" style="left:339.6245733788396px;top:350px;height:1550px" alt="">
+      <svg id="omkara-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="70" y="1580" font-size="500" fill="#b80512" textLength="940" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="omkara-w0-0">O</tspan><tspan id="omkara-w0-1">M</tspan><tspan id="omkara-w0-2">K</tspan><tspan id="omkara-w0-3">A</tspan><tspan id="omkara-w0-4">R</tspan><tspan id="omkara-w0-5">A</tspan></text></svg>
+      
+    </div>
+    
+    <div id="omkara-flash" class="full flash"></div>
+  </div>
+  <div id="ella" class="clip shot" data-start="7" data-duration="1.208333" data-track-index="0" data-layout-allow-overflow>
+    <div id="ella-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo " src="assets/me/main-crop.png" style="left:-94.40662373505063px;top:340px;height:1600px" alt="">
+      <svg id="ella-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="230" y="1510" font-size="162.5" fill="#b80512" textLength="620" lengthAdjust="spacing" letter-spacing="48.75"><tspan id="ella-w0-0">E</tspan><tspan id="ella-w0-1">L</tspan><tspan id="ella-w0-2">L</tspan><tspan id="ella-w0-3">A</tspan></text></svg>
+      
+    </div>
+    
+    <div id="ella-flash" class="full flash"></div>
+  </div>
+  <div id="meeraiyum" class="clip shot" data-start="8.208333" data-duration="0.791666" data-track-index="0" data-layout-allow-overflow>
+    <div id="meeraiyum-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo faded" src="assets/me/main-crop.png" style="left:304.5446182152714px;top:160px;height:1300px" alt="">
+      <img class="photo " src="assets/me/raised-crop.png" style="left:213.63134103465592px;top:130px;height:1800px" alt="">
+      <svg id="meeraiyum-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="50" y="1600" font-size="500" fill="#b80512" textLength="980" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="meeraiyum-w0-0">M</tspan><tspan id="meeraiyum-w0-1">E</tspan><tspan id="meeraiyum-w0-2">E</tspan><tspan id="meeraiyum-w0-3">R</tspan><tspan id="meeraiyum-w0-4">A</tspan><tspan id="meeraiyum-w0-5">I</tspan><tspan id="meeraiyum-w0-6">Y</tspan><tspan id="meeraiyum-w0-7">U</tspan><tspan id="meeraiyum-w0-8">M</tspan></text></svg>
+      
+    </div>
+    
+    <div id="meeraiyum-flash" class="full flash"></div>
+  </div>
+  <div id="seeraiyum" class="clip shot" data-start="9" data-duration="0.791666" data-track-index="0" data-layout-allow-overflow>
+    <div id="seeraiyum-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo " src="assets/me/point-crop.png" style="left:-10.318471337579581px;top:300px;height:1650px" alt="">
+      <svg id="seeraiyum-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="50" y="1600" font-size="500" fill="#b80512" textLength="980" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="seeraiyum-w0-0">S</tspan><tspan id="seeraiyum-w0-1">E</tspan><tspan id="seeraiyum-w0-2">E</tspan><tspan id="seeraiyum-w0-3">R</tspan><tspan id="seeraiyum-w0-4">A</tspan><tspan id="seeraiyum-w0-5">I</tspan><tspan id="seeraiyum-w0-6">Y</tspan><tspan id="seeraiyum-w0-7">U</tspan><tspan id="seeraiyum-w0-8">M</tspan></text></svg>
+      
+    </div>
+    
+    <div id="seeraiyum-flash" class="full flash"></div>
+  </div>
+  <div id="sigarathil" class="clip shot" data-start="9.791666" data-duration="1.125" data-track-index="0" data-layout-allow-overflow>
+    <div id="sigarathil-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      <svg id="sigarathil-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="40" y="630" font-size="425" fill="#b80512" textLength="1000" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="sigarathil-w0-0">S</tspan><tspan id="sigarathil-w0-1">I</tspan><tspan id="sigarathil-w0-2">G</tspan><tspan id="sigarathil-w0-3">A</tspan><tspan id="sigarathil-w0-4">R</tspan><tspan id="sigarathil-w0-5">A</tspan><tspan id="sigarathil-w0-6">T</tspan><tspan id="sigarathil-w0-7">H</tspan><tspan id="sigarathil-w0-8">I</tspan><tspan id="sigarathil-w0-9">L</tspan></text></svg>
+      <img class="photo " src="assets/me/arms-crop.png" style="left:10.12204724409446px;top:610px;height:1190px" alt="">
+      <svg id="sigarathil-w1" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="250" y="1560" font-size="175" fill="#b80512" textLength="580" lengthAdjust="spacing" letter-spacing="52.5"><tspan id="sigarathil-w1-0">K</tspan><tspan id="sigarathil-w1-1">O</tspan><tspan id="sigarathil-w1-2">D</tspan><tspan id="sigarathil-w1-3">I</tspan></text></svg>
+      
+    </div>
+    
+    <div id="sigarathil-flash" class="full flash"></div>
+  </div>
+  <div id="parakkattum" class="clip shot" data-start="10.916666" data-duration="0.5" data-track-index="0" data-layout-allow-overflow>
+    <div id="parakkattum-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      
+      <img class="photo faded" src="assets/me/main-crop.png" style="left:284.5446182152714px;top:160px;height:1300px" alt="">
+      <img class="photo " src="assets/me/knee-crop.png" style="left:129.82118294360384px;top:540px;height:1400px" alt="">
+      <svg id="parakkattum-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="40" y="1620" font-size="375" fill="#b80512" textLength="1000" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="parakkattum-w0-0">P</tspan><tspan id="parakkattum-w0-1">A</tspan><tspan id="parakkattum-w0-2">R</tspan><tspan id="parakkattum-w0-3">A</tspan><tspan id="parakkattum-w0-4">K</tspan><tspan id="parakkattum-w0-5">K</tspan><tspan id="parakkattum-w0-6">A</tspan><tspan id="parakkattum-w0-7">T</tspan><tspan id="parakkattum-w0-8">T</tspan><tspan id="parakkattum-w0-9">U</tspan><tspan id="parakkattum-w0-10">M</tspan></text></svg>
+      
+    </div>
+    
+    <div id="parakkattum-flash" class="full flash"></div>
+  </div>
+  <div id="asuraa" class="clip shot" data-start="11.416666" data-duration="3.333333" data-track-index="0" data-layout-allow-overflow>
+    <div id="asuraa-cam" class="full">
+      <img class="full" src="assets/bg-tall.png" alt="">
+      <svg id="asuraa-w0" class="word" viewBox="0 0 1080 1920" style="opacity:1"><text x="40" y="1040" font-size="775" fill="#b80512" textLength="1000" lengthAdjust="spacingAndGlyphs" letter-spacing="0"><tspan id="asuraa-w0-0">A</tspan><tspan id="asuraa-w0-1">S</tspan><tspan id="asuraa-w0-2">U</tspan><tspan id="asuraa-w0-3">R</tspan><tspan id="asuraa-w0-4">A</tspan><tspan id="asuraa-w0-5">A</tspan></text></svg>
+      <img class="photo faded" src="assets/me/stand-crop.png" style="left:18.551454138702525px;top:-250px;height:2900px" alt="">
+      <img class="photo " src="assets/me/stand-crop.png" style="left:351.19966442953023px;top:820px;height:1050px" alt="">
+      
+      
+    </div>
+    
+    <div id="asuraa-flash" class="full flash"></div>
+  </div>
+  <div id="rain-wrap"><div id="rain" data-layout-allow-overflow></div></div>
+  <div id="grade"></div>
+  <audio id="song" src="assets/audio/line.m4a" data-start="0" data-duration="14.75" data-track-index="1"></audio>
+</div>
+<script>
+  window.__timelines = window.__timelines || {}
+  const tl = gsap.timeline({ paused: true })
+  tl.set('#veezhaa-w0-0', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-0', { opacity: 1 }, 0.25)
+  tl.set('#veezhaa-w0-1', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-1', { opacity: 1 }, 0.291666)
+  tl.set('#veezhaa-w0-2', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-2', { opacity: 1 }, 0.333333)
+  tl.set('#veezhaa-w0-3', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-3', { opacity: 1 }, 0.375)
+  tl.set('#veezhaa-w0-4', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-4', { opacity: 1 }, 0.416666)
+  tl.set('#veezhaa-w0-5', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-5', { opacity: 1 }, 0.458333)
+  tl.set('#veezhaa-w0-6', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w0-6', { opacity: 1 }, 0.5)
+  tl.set('#veezhaa-w1-0', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w1-0', { opacity: 1 }, 1.5)
+  tl.set('#veezhaa-w1-1', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w1-1', { opacity: 1 }, 1.541666)
+  tl.set('#veezhaa-w1-2', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w1-2', { opacity: 1 }, 1.583333)
+  tl.set('#veezhaa-w1-3', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w1-3', { opacity: 1 }, 1.625)
+  tl.set('#veezhaa-w1-4', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w1-4', { opacity: 1 }, 1.666666)
+  tl.set('#veezhaa-w1-5', { opacity: 0 }, 0)
+  tl.set('#veezhaa-w1-5', { opacity: 1 }, 1.708333)
+  tl.fromTo('#veezhaa-cam', { scale: 1 }, { scale: 1.06, duration: 2.5, ease: 'none' }, 0)
+  tl.set('#vaa-w1-0', { opacity: 0 }, 0)
+  tl.set('#vaa-w1-0', { opacity: 1 }, 3)
+  tl.set('#vaa-w1-1', { opacity: 0 }, 0)
+  tl.set('#vaa-w1-1', { opacity: 1 }, 3.041666)
+  tl.set('#vaa-w1-2', { opacity: 0 }, 0)
+  tl.set('#vaa-w1-2', { opacity: 1 }, 3.083333)
+  tl.set('#vaa-w1-3', { opacity: 0 }, 0)
+  tl.set('#vaa-w1-3', { opacity: 1 }, 3.125)
+  tl.set('#vaa-w1-4', { opacity: 0 }, 0)
+  tl.set('#vaa-w1-4', { opacity: 1 }, 3.166666)
+  tl.set('#vaa-w1-5', { opacity: 0 }, 0)
+  tl.set('#vaa-w1-5', { opacity: 1 }, 3.208333)
+  tl.fromTo('#vaa-cam', { scale: 1.08 }, { scale: 1, duration: 1.25, ease: 'none' }, 2.5)
+  tl.fromTo('#vaa-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 2.5)
+  tl.set('#theeyai-w0-0', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-0', { opacity: 1 }, 4)
+  tl.set('#theeyai-w0-1', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-1', { opacity: 1 }, 4.041666)
+  tl.set('#theeyai-w0-2', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-2', { opacity: 1 }, 4.083333)
+  tl.set('#theeyai-w0-3', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-3', { opacity: 1 }, 4.125)
+  tl.set('#theeyai-w0-4', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-4', { opacity: 1 }, 4.166666)
+  tl.set('#theeyai-w0-5', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-5', { opacity: 1 }, 4.208333)
+  tl.set('#theeyai-w0-6', { opacity: 0 }, 0)
+  tl.set('#theeyai-w0-6', { opacity: 1 }, 4.25)
+  tl.fromTo('#theeyai-cam', { scale: 1 }, { scale: 1.08, duration: 1.5, ease: 'none' }, 3.75)
+  tl.fromTo('#theeyai-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 3.75)
+  tl.set('#eriyum-w0-1', { opacity: 0 }, 0)
+  tl.set('#eriyum-w0-1', { opacity: 1 }, 5.291666)
+  tl.set('#eriyum-w0-2', { opacity: 0 }, 0)
+  tl.set('#eriyum-w0-2', { opacity: 1 }, 5.333333)
+  tl.set('#eriyum-w0-3', { opacity: 0 }, 0)
+  tl.set('#eriyum-w0-3', { opacity: 1 }, 5.375)
+  tl.set('#eriyum-w0-4', { opacity: 0 }, 0)
+  tl.set('#eriyum-w0-4', { opacity: 1 }, 5.416666)
+  tl.set('#eriyum-w0-5', { opacity: 0 }, 0)
+  tl.set('#eriyum-w0-5', { opacity: 1 }, 5.458333)
+  tl.fromTo('#eriyum-cam', { scale: 1 }, { scale: 1.08, duration: 0.75, ease: 'none' }, 5.25)
+  tl.fromTo('#eriyum-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 5.25)
+  tl.fromTo('#omkara-cam', { scale: 1.06 }, { scale: 1, duration: 1, ease: 'none' }, 6)
+  tl.fromTo('#omkara-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 6)
+  tl.set('#ella-w0-0', { opacity: 0 }, 0)
+  tl.set('#ella-w0-0', { opacity: 1 }, 7.416666)
+  tl.set('#ella-w0-1', { opacity: 0 }, 0)
+  tl.set('#ella-w0-1', { opacity: 1 }, 7.458333)
+  tl.set('#ella-w0-2', { opacity: 0 }, 0)
+  tl.set('#ella-w0-2', { opacity: 1 }, 7.5)
+  tl.set('#ella-w0-3', { opacity: 0 }, 0)
+  tl.set('#ella-w0-3', { opacity: 1 }, 7.541666)
+  tl.fromTo('#ella-cam', { scale: 1 }, { scale: 1.1, duration: 1.208333, ease: 'none' }, 7)
+  tl.fromTo('#ella-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 7)
+  tl.set('#meeraiyum-w0-1', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-1', { opacity: 1 }, 8.25)
+  tl.set('#meeraiyum-w0-2', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-2', { opacity: 1 }, 8.291666)
+  tl.set('#meeraiyum-w0-3', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-3', { opacity: 1 }, 8.333333)
+  tl.set('#meeraiyum-w0-4', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-4', { opacity: 1 }, 8.375)
+  tl.set('#meeraiyum-w0-5', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-5', { opacity: 1 }, 8.416666)
+  tl.set('#meeraiyum-w0-6', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-6', { opacity: 1 }, 8.458333)
+  tl.set('#meeraiyum-w0-7', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-7', { opacity: 1 }, 8.5)
+  tl.set('#meeraiyum-w0-8', { opacity: 0 }, 0)
+  tl.set('#meeraiyum-w0-8', { opacity: 1 }, 8.541666)
+  tl.fromTo('#meeraiyum-cam', { scale: 1.08 }, { scale: 1, duration: 0.791666, ease: 'none' }, 8.208333)
+  tl.fromTo('#meeraiyum-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 8.208333)
+  tl.set('#seeraiyum-w0-1', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-1', { opacity: 1 }, 9.041666)
+  tl.set('#seeraiyum-w0-2', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-2', { opacity: 1 }, 9.083333)
+  tl.set('#seeraiyum-w0-3', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-3', { opacity: 1 }, 9.125)
+  tl.set('#seeraiyum-w0-4', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-4', { opacity: 1 }, 9.166666)
+  tl.set('#seeraiyum-w0-5', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-5', { opacity: 1 }, 9.208333)
+  tl.set('#seeraiyum-w0-6', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-6', { opacity: 1 }, 9.25)
+  tl.set('#seeraiyum-w0-7', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-7', { opacity: 1 }, 9.291666)
+  tl.set('#seeraiyum-w0-8', { opacity: 0 }, 0)
+  tl.set('#seeraiyum-w0-8', { opacity: 1 }, 9.333333)
+  tl.fromTo('#seeraiyum-cam', { scale: 1 }, { scale: 1.08, duration: 0.791666, ease: 'none' }, 9)
+  tl.fromTo('#seeraiyum-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 9)
+  tl.set('#sigarathil-w0-0', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-0', { opacity: 1 }, 9.875)
+  tl.set('#sigarathil-w0-1', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-1', { opacity: 1 }, 9.916666)
+  tl.set('#sigarathil-w0-2', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-2', { opacity: 1 }, 9.958333)
+  tl.set('#sigarathil-w0-3', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-3', { opacity: 1 }, 10)
+  tl.set('#sigarathil-w0-4', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-4', { opacity: 1 }, 10.041666)
+  tl.set('#sigarathil-w0-5', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-5', { opacity: 1 }, 10.083333)
+  tl.set('#sigarathil-w0-6', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-6', { opacity: 1 }, 10.125)
+  tl.set('#sigarathil-w0-7', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-7', { opacity: 1 }, 10.166666)
+  tl.set('#sigarathil-w0-8', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-8', { opacity: 1 }, 10.208333)
+  tl.set('#sigarathil-w0-9', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w0-9', { opacity: 1 }, 10.25)
+  tl.set('#sigarathil-w1-0', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w1-0', { opacity: 1 }, 10.416666)
+  tl.set('#sigarathil-w1-1', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w1-1', { opacity: 1 }, 10.458333)
+  tl.set('#sigarathil-w1-2', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w1-2', { opacity: 1 }, 10.5)
+  tl.set('#sigarathil-w1-3', { opacity: 0 }, 0)
+  tl.set('#sigarathil-w1-3', { opacity: 1 }, 10.541666)
+  tl.fromTo('#sigarathil-cam', { scale: 1.08 }, { scale: 1, duration: 1.125, ease: 'none' }, 9.791666)
+  tl.fromTo('#sigarathil-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 9.791666)
+  tl.set('#parakkattum-w0-1', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-1', { opacity: 1 }, 10.958333)
+  tl.set('#parakkattum-w0-2', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-2', { opacity: 1 }, 11)
+  tl.set('#parakkattum-w0-3', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-3', { opacity: 1 }, 11)
+  tl.set('#parakkattum-w0-4', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-4', { opacity: 1 }, 11.041666)
+  tl.set('#parakkattum-w0-5', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-5', { opacity: 1 }, 11.083333)
+  tl.set('#parakkattum-w0-6', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-6', { opacity: 1 }, 11.125)
+  tl.set('#parakkattum-w0-7', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-7', { opacity: 1 }, 11.166666)
+  tl.set('#parakkattum-w0-8', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-8', { opacity: 1 }, 11.166666)
+  tl.set('#parakkattum-w0-9', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-9', { opacity: 1 }, 11.208333)
+  tl.set('#parakkattum-w0-10', { opacity: 0 }, 0)
+  tl.set('#parakkattum-w0-10', { opacity: 1 }, 11.25)
+  tl.fromTo('#parakkattum-cam', { scale: 1 }, { scale: 1.06, duration: 0.5, ease: 'none' }, 10.916666)
+  tl.fromTo('#parakkattum-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 10.916666)
+  tl.set('#asuraa-w0-0', { opacity: 0 }, 0)
+  tl.set('#asuraa-w0-0', { opacity: 1 }, 11.5)
+  tl.set('#asuraa-w0-1', { opacity: 0 }, 0)
+  tl.set('#asuraa-w0-1', { opacity: 1 }, 11.583333)
+  tl.set('#asuraa-w0-2', { opacity: 0 }, 0)
+  tl.set('#asuraa-w0-2', { opacity: 1 }, 11.666666)
+  tl.set('#asuraa-w0-3', { opacity: 0 }, 0)
+  tl.set('#asuraa-w0-3', { opacity: 1 }, 11.75)
+  tl.set('#asuraa-w0-4', { opacity: 0 }, 0)
+  tl.set('#asuraa-w0-4', { opacity: 1 }, 11.833333)
+  tl.set('#asuraa-w0-5', { opacity: 0 }, 0)
+  tl.set('#asuraa-w0-5', { opacity: 1 }, 11.916666)
+  tl.set('#asuraa-w0', { opacity: 0 }, 14.25)
+  tl.fromTo('#asuraa-cam', { scale: 1.12 }, { scale: 1, duration: 3.333333, ease: 'none' }, 11.416666)
+  tl.fromTo('#asuraa-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.166666, ease: 'power1.out', immediateRender: false }, 11.416666)
+  tl.fromTo('#rain', { y: -1080 }, { y: 0, duration: 0.5, repeat: 29, ease: 'none' }, 0)
+  window.__timelines.main = tl
+</script>
+</body>
+</html>
