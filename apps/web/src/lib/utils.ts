@@ -15,6 +15,8 @@ export function formatDate(date: Date) {
 
 export function addUtmParams(url: string): string {
   const fullUrl = url.startsWith('http') ? url : `https://${url}`
-  const separator = fullUrl.includes('?') ? '&' : '?'
+  // inya.tv's profile stays untagged, so search engines see one address.
+  if (fullUrl === 'https://www.instagram.com/inya.tv/') return fullUrl
+  const separator =fullUrl.includes('?') ? '&' : '?'
   return `${fullUrl}${separator}utm_source=yokesh.in&utm_medium=website&ref=yokesh.in`
 }

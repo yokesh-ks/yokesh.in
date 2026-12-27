@@ -42,6 +42,13 @@ export const socialResources: SocialItem[] = [
     tags: ['Visual', 'Creative', 'Personal', 'Content']
   },
   {
+    label: 'inya.tv on Instagram',
+    link: 'www.instagram.com/inya.tv/',
+    description: 'Short 3D reels on how AI and tech really work, one problem per reel. Made by me.',
+    category: 'Video Content',
+    tags: ['AI', 'Tech', 'Reels', 'Content']
+  },
+  {
     label: 'YouTube',
     link: 'www.youtube.com/channel/UCmiqMJeA5IwumiE3jDKkjvw',
     description: 'Video platform for sharing tutorials, project walkthroughs, and educational content.',

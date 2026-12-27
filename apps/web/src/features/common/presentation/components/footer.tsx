@@ -1,4 +1,4 @@
-import { GithubIcon, LinkedinIcon, TwitterIcon } from 'lucide-react'
+import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from 'lucide-react'
 import { footerData } from '@/assets/data/footer'
 import { Separator } from '@/components/ui/separator'
 import { TypographyMuted } from '@/components/ui/typography'
@@ -62,6 +62,16 @@ const Footer = () => {
             aria-label='LinkedIn'
           >
             <LinkedinIcon className='size-5' />
+          </a>
+          <a
+            href='https://www.instagram.com/inya.tv/'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='flex items-center gap-1 hover:text-primary'
+            aria-label='inya.tv on Instagram'
+          >
+            <InstagramIcon className='size-5' />
+            <span className='text-sm'>inya.tv</span>
           </a>
         </div>
       </div>
